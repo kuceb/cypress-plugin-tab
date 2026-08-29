@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prevent Default Regression</title>
+  </head>
+  <body>
+    <button id="button1">Button 1</button>
+    <button id="button2">Button 2</button>
+    <button id="button3">Button 3</button>
+
+    <script>
+      document.getElementById('button1').addEventListener('keydown', (event) => {
+        event.preventDefault() // cancels the natural tab to Button 2
+        document.getElementById('button3').focus() // skip over Button 2
+      })
+    </script>
+  </body>
+</html>
