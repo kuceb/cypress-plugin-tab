@@ -65,8 +65,14 @@ const performTab = (el, options, searchAnchor = el, searchOptions = {}) => {
     window.requestAnimationFrame(resolve)
   })
     .then(() => {
-      return keydown(activeElement, options, simulatedDefault, () =>
-        ensureFocused(activeElement),
+      // When keydown is cancelled via preventDefault(), don't force focus
+      //  back onto the original element.
+      // @see https://github.com/kuceb/cypress-plugin-tab/issues/67
+      return keydown(
+        activeElement,
+        options,
+        simulatedDefault,
+        () => doc.activeElement,
       )
     })
     .finally(() => {

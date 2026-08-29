@@ -232,6 +232,23 @@ describe('form behavior', () => {
   })
 })
 
+describe('issue #67 - preventDefault regression', () => {
+  beforeEach(() => {
+    cy.visit('/cypress/fixtures/issue67.html')
+  })
+
+  it('respects focus moved by a cancelled keydown instead of forcing focus back', () => {
+    cy.get('#button1').focus().should(beFocused)
+
+    cy.get('#button1').tab()
+
+    // the page's own keydown handler prevented the default tab and moved
+    //  focus to #button3 itself - the plugin must not fight that by
+    //  pulling focus back to #button1
+    cy.get('#button3').should(beFocused)
+  })
+})
+
 describe('fragment navigation', () => {
   beforeEach(() => {
     cy.visit('/cypress/fixtures/issue63.html')
